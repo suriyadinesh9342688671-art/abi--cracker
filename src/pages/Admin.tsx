@@ -15,7 +15,6 @@ const cloneCategories = (source: Category[]): Category[] =>
 
 interface NewProductFormState {
   name: string;
-  image: string;
   categoryId: string;
   description: string;
   price: string;
@@ -33,7 +32,6 @@ const Admin = () => {
   const [draftCategories, setDraftCategories] = useState<Category[]>(() => cloneCategories(categories));
   const [newProduct, setNewProduct] = useState<NewProductFormState>({
     name: "",
-    image: "",
     categoryId: categories[0]?.id ?? "",
     description: "",
     price: "",
@@ -200,14 +198,8 @@ const Admin = () => {
       return;
     }
 
-    if (!newProduct.image.trim()) {
-      window.alert("Product image is required.");
-      return;
-    }
-
     addProduct(newProduct.categoryId, {
       name: newProduct.name,
-      image: newProduct.image,
       description: newProduct.description,
       price,
       stock,
@@ -215,7 +207,6 @@ const Admin = () => {
 
     setNewProduct({
       name: "",
-      image: "",
       categoryId: newProduct.categoryId,
       description: "",
       price: "",
@@ -335,7 +326,7 @@ const Admin = () => {
         <section className="bg-card border border-border rounded-xl p-4 sm:p-5">
           <h2 className="text-lg font-bold text-primary">Add New Product</h2>
           <p className="text-sm text-muted-foreground mt-1">
-            Add a new crackers product with name, image, category, description, price, and stock quantity.
+            Add a new crackers product with name, category, description, price, and stock quantity.
           </p>
 
           <form className="mt-4 grid gap-3" onSubmit={handleAddProduct}>
@@ -366,17 +357,6 @@ const Admin = () => {
                   ))}
                 </select>
               </div>
-            </div>
-
-            <div>
-              <label className="text-xs sm:text-sm font-semibold text-muted-foreground">Product Image</label>
-              <input
-                value={newProduct.image}
-                onChange={(e) => setNewProduct((prev) => ({ ...prev, image: e.target.value }))}
-                className="w-full mt-1 rounded-lg border border-input bg-background px-3 py-2 text-sm"
-                placeholder="Image URL or path"
-                required
-              />
             </div>
 
             <div>

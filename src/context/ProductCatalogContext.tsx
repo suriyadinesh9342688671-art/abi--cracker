@@ -50,10 +50,7 @@ interface ProductCatalogContextValue {
   categories: Category[];
   updateCategoryName: (categoryId: string, name: string) => void;
   updateProduct: (categoryId: string, productId: string, updates: Partial<Product>) => void;
-  addProduct: (
-    categoryId: string,
-    product: Omit<Product, "id" | "content" | "mrp"> & { description: string }
-  ) => void;
+  addProduct: (categoryId: string, product: { name: string; description: string; price: number; stock: number }) => void;
   resetCatalog: () => void;
 }
 
@@ -114,13 +111,12 @@ export const ProductCatalogProvider = ({ children }: { children: ReactNode }) =>
 
   const addProduct = (
     categoryId: string,
-    product: Omit<Product, "id" | "content" | "mrp"> & { description: string }
+    product: { name: string; description: string; price: number; stock: number }
   ) => {
     const trimmedName = product.name.trim();
     if (!trimmedName) return;
 
     const normalizedDescription = product.description.trim();
-    const normalizedImage = product.image?.trim() ?? "";
     const nextPrice = Math.max(0, Number(product.price) || 0);
     const nextStock = Math.max(0, Number(product.stock) || 0);
 
@@ -130,7 +126,6 @@ export const ProductCatalogProvider = ({ children }: { children: ReactNode }) =>
       content: normalizedDescription || "1 Pkt",
       mrp: nextPrice,
       price: nextPrice,
-      image: normalizedImage,
       description: normalizedDescription,
       stock: nextStock,
     };
